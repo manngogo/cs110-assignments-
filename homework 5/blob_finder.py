@@ -3,7 +3,7 @@ import stdio
 import sys
 from blob import Blob
 from picture import Picture
-
+#imported to use
 
 # A data type to identify blobs in a picture.
 class BlobFinder:

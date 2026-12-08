@@ -1,4 +1,5 @@
 import stdio
+#imported to use
 
 
 # A data type to represent a 1-dimensional interval [lbound, ubound].

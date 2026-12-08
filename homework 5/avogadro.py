@@ -1,6 +1,6 @@
 import math
 import stdio
-
+#imported to use
 
 # Entry point.
 def main():
@@ -19,6 +19,7 @@ def main():
     variance = total / (2 * len(displacements))
     D = variance / (2 * DT)                 # self-diffusion constant
     k = 6 * math.pi * D * ETA * RHO / T     # Boltzmann constant
+    stdio.writef("%e\n", R / k)             # Avogadro's constant
 
 
 if __name__ == "__main__":
