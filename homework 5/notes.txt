@@ -1,0 +1,38 @@
+1. For each problem, provide in no more than 100 words, a short, high-level description of the problem;
+your approach to solve it; and any issues you encountered and if/how you managed to solve them.
+
+Problem 1 (Sum of Integers): Compute 1 + 2 + ... + n recursively. The base case n = 1 returns 1; every other call adds n to the sum for n - 1, so each call shrinks the problem toward the base case. I had an issue where I faced a RecursionError because there was a missing base case, it fixed when I added it in. When I forgot to return the recursive result, I got a TypeError.
+
+Problem 2 (Bit Counts): Two recursive functions count zeros and ones. An empty string contributes 0. Otherwise, add 1 if the first character matches, then recur on s[1:]. Faced an issue because I compared a character with the integer 0 instead of string "0" which caused there to be no matches. I also had an issue when I did recurring on s instead of s[1:] and I wasn't able to reach the base case at all
+
+Problem 3 (String Reversal): This involves building a reversed string from its last character followed by the reverse of s[:-1]. The empty string is the base case. I used s[0] originally with s[:-1] and it kept producing the wrong characters. I also had an issue where the base case kept returning None because I was concatenating in the wrong order.
+
+Problem 4 (Palindrome): A string of length 0 or 1 is a palindrome, otherwise the first and last characters must match and the inner substring must also be a palindrome. I had two issues where it would return None (because I omitted the return before the recursive call) and where it returned True as soon as the ends match, skipping the middle characters. I had the TA help with these.
+
+Problem 5 (Password Checker): Loop over the password once, setting a flag for each character category. It is valid only if all four flags are set and it has at least eight characters. I had an issue where inside the loop it would return False and a perfectly good password was rejected before all the characters were even checked. TA helped with thuis.
+
+Problem 6 (Point Data Type): Store the coordinates as private instance variables. Distance is the square root of the sum of squared x and y differences. I had a issue where the local valuables disappeared after the constructor and I fixed this by adding self.
+
+Problem 7 (Interval Data Type):  Store both bounds. A point is contained if it lies between them, inclusive. Intervals intersect if each starts no later than the other ends. Common pitfalls: Using < instead of <= excludes endpoints of a closed interval. Checking only whether other's endpoints lie inside misses the case where other encloses this interval.
+
+Problem 8 (Rectangle Data Type): Compose a rectangle from two Interval objects. Side lengths give area and perimeter. Containment and intersection delegate to the x and y intervals. I originally used or instead of and and the reports kept saying overlap when only one of the dimensions overlap. Fixed this by using and.
+
+Problem 9 (Particle Representation): Track pixel count and center of mass. Each added pixel updates both coordinates as a weighted running average. Distance compares two centers. I had no issues with this.
+
+Problem 10 (Particle Identification): Scan every pixel and start a depth-first search at each one. Mark visited pixels, reject those below tau, and add connected foreground neighbors (up, down, left, right) to the blob. I had an issue where large blobs were exceeding the default recursion limit, so I raised that. 
+
+Problem 11 (Particle Tracking):  For every bead in the current frame, find the nearest bead in the previous frame and print the distance if at most delta. Reuse each frame's beads for the next comparison. I originally matched the previous beads to the current ones and it recersed the direction. So I had to fix that by having the minimum reset per new bead.
+
+Problem 12 (Estimating Avogadro's Constant): Read all displacements, convert pixels to meters, and compute variance as the sum of squares divided by 2n. Derive D (variance / (2 * 0.5)), then Boltzmann's constant, then Avogadro's constant. By converting to meters before summing the squares, I found an issue arose. TA said to do it after and the code worked.
+
+2. Did you receive help from anyone? List their names, status (classmate, course staff, other), and
+the nature of help received.
+
+Name                   Status           Help Received
+----                   ------           -------------
+
+TA                      TA in class      Went over errors in my code, assisted with fixing them and explaining why it was wrong + how to fix it. Was there until it worked, so we could see together if there were potentially more issues.
+
+3. List any other comments here. Feel free to provide any feedback on how much you learned from
+doing the assignment, and whether you enjoyed doing it.
+- I enjoyed the assignment because it was nice to make blobs move with a bunch of data. It kinda feels something I could utilize for front end work. Additionally, it was helpful to be able to have a password checker. I used it for my own stuff before submitting lol
